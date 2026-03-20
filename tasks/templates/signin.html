@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div
+    class="max-w-md mx-auto mt-12 bg-white p-10 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-gray-100">
+    <div class="text-center mb-8">
+        <h2 class="font-serif text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+        <p class="text-gray-500 text-sm">Please enter your details to sign in.</p>
+    </div>
+
+    {% if error %}
+    <div class="bg-red-50 text-red-600 p-4 rounded-lg text-sm mb-6 border border-red-100">
+        {{error}}
+    </div>
+    {% endif %}
+
+    <form action="/signin/" method="POST" class="flex flex-col gap-2">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button
+            class="mt-4 w-full bg-black text-white font-medium py-3.5 rounded-full hover:bg-gray-800 transition-colors shadow-sm tracking-wide">
+            Log In &rarr;
+        </button>
+    </form>
+</div>
+{% endblock %}

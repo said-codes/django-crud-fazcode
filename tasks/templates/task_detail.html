@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div
+    class="max-w-2xl mx-auto mt-6 bg-white p-10 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-gray-100">
+    <div class="mb-8 flex items-center justify-between">
+        <h2 class="font-serif text-4xl font-bold text-gray-900">{{task.title}}</h2>
+        {% if task.important %}
+        <span
+            class="px-3 py-1 bg-red-50 text-red-700 border border-red-200 rounded-full text-xs font-bold tracking-wider uppercase">High
+            Priority</span>
+        {% endif %}
+    </div>
+
+    <div class="mb-10 text-gray-600 leading-relaxed text-lg font-light">
+        {% if task.description %}
+        <p>{{task.description}}</p>
+        {% else %}
+        <p class="italic">No description provided.</p>
+        {% endif %}
+    </div>
+
+    <div
+        class="p-6 bg-gray-50 rounded-xl border border-gray-200 text-sm text-gray-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Created By</span>
+            <span class="font-medium text-gray-900">{{task.user}}</span>
+        </div>
+        {% if task.datecompleted %}
+        <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Completed</span>
+            <span class="font-medium text-gray-900">{{task.datecompleted|date:'F j, Y, g:i a'}}</span>
+        </div>
+        {% else %}
+        <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Status</span>
+            <span class="font-medium text-gray-900">Pending</span>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="mt-8 pt-8 border-t border-gray-100 flex items-center justify-between">
+        <a href="{% url 'tasks' %}" class="text-gray-500 hover:text-black font-medium transition-colors">&larr; Back to
+            Tasks</a>
+        <a href="{% url 'task_update' task.id %}"
+            class="bg-black text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors font-medium shadow-sm">Edit
+            Task</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django CRUD</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            input[type="text"], input[type="password"], textarea, select, input[type="email"], input[type="checkbox"], input[type="date"] {
+                @apply w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white transition-colors;
+            }
+            input[type="checkbox"] {
+                @apply w-5 h-5 rounded border-gray-300 text-black focus:ring-black cursor-pointer;
+            }
+            label {
+                @apply block text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wider;
+            }
+            form p {
+                @apply mb-6;
+            }
+            .helptext, .errorlist {
+                @apply text-sm text-gray-500 mt-1;
+            }
+            .errorlist {
+                @apply text-red-600 list-none p-0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#FBFAFA] text-gray-900 font-sans min-h-screen flex flex-col antialiased">
+    <nav class="bg-white border-b border-gray-200 px-6 py-5 flex items-center justify-between shadow-sm">
+        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                <span class="text-white font-serif font-bold text-lg italic">T</span>
+            </div>
+            <span class="font-serif font-bold text-2xl tracking-wide">Tasks</span>
+        </a>
+        <ul class="flex items-center gap-8 text-sm font-medium text-gray-600">
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'tasks' %}" class="hover:text-black transition-colors">Pending</a></li>
+            <li><a href="{% url 'tasks_completed' %}" class="hover:text-black transition-colors">Completed</a></li>
+            <li><a href="{% url 'task_create' %}" class="hover:text-black transition-colors">New Task</a></li>
+            <li>
+                <a href="{% url 'signout' %}" class="px-5 py-2 rounded-full border border-gray-300 hover:border-black hover:text-black transition-colors">
+                    Logout
+                </a>
+            </li>
+            {% else %}
+            <li><a href="{% url 'signup' %}" class="hover:text-black transition-colors tracking-wide">Sign up</a></li>
+            <li>
+                <a href="{% url 'signin' %}" class="bg-black text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors tracking-wide">
+                    Log in <span class="ml-1">&rarr;</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    <main class="flex-grow container mx-auto px-6 py-12 max-w-4xl">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
